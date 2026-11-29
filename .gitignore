@@ -1,0 +1,67 @@
+# Instrucciones e historial local de agentes de IA
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+COPILOT.md
+JUNIE.md
+.claude/
+.cursor/
+.codex/
+.gemini/
+.junie/
+.agents/
+.github/copilot-instructions.md
+*.agent.md
+*.instructions.md
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+thumbs.db
+desktop.ini
+Desktop.ini
+ehthumbs.db
+._*
+.AppleDouble/
+.LSOverride
+.Spotlight-V100/
+.Trashes/
+
+# Configuración y archivos temporales de editores e IDE
+.vscode/
+.idea/
+.fleet/
+.vs/
+.history/
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+~$*
+*.log
+
+# Configuración local, credenciales y material privado
+panel/
+*.local
+*.private.*
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Entornos y cachés
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+venv/
+env/
