@@ -501,8 +501,6 @@ a.cert-thumb:hover img { border-color: var(--fg); }
 }
 .code code { font: inherit; }
 
-/* Panel lateral: se queda visible al desplazarse en pantallas anchas. */
-.detail-aside { position: sticky; top: 16px; }
 .panel { margin-bottom: 18px; padding: 18px; background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; }
 .panel h3 { margin: 0 0 10px; font-size: 16px; }
 .panel .meta { margin: 0 0 4px; }
@@ -516,6 +514,14 @@ a.cert-thumb:hover img { border-color: var(--fg); }
 .panel dl { margin: 0; font-size: 14.5px; }
 .panel dt { margin-top: 10px; color: var(--muted); font-size: 13px; }
 .panel dd { margin: 0; }
+
+/* Panel lateral sticky solo en la vista de dos columnas. */
+@media (min-width: 901px) {
+  .detail-aside {
+    position: sticky;
+    top: calc(80px + 1.5rem);
+  }
+}
 
 .project-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
 
