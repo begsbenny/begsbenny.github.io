@@ -355,8 +355,8 @@ a.cert-thumb:hover img { border-color: var(--fg); }
   align-items: start;
 }
 .project-content { margin-top: 24px; }
-.detail-aside { order: 1; }
-.detail-main { order: 0; }
+.detail-aside { order: 1; min-width: 0; }
+.detail-main { order: 0; min-width: 0; }
 
 /* Panel lateral en móvil: aparece después de la cabecera */
 .detail-aside-mobile { display: none; }
@@ -520,7 +520,7 @@ a.cert-thumb:hover img { border-color: var(--fg); }
 .project-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14.5px; }
 
 @media (max-width: 900px) {
-  .detail-layout { grid-template-columns: 1fr; gap: 0; }
+  .detail-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .detail-aside { position: static; }
 }
 @media (max-width: 760px) {
