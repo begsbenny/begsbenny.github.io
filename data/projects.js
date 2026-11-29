@@ -25,6 +25,7 @@
  *   cardMeta       Texto de la tarjeta en lugar de "v1.0.0 · Windows"
  *   tabs[]         Si existe, la página de detalle se muestra con pestañas { id, label, blocks[] }.
  *                  Tipos de bloque: paragraphs, list, table, facts, stats, image, gallery, annotated, code, video, callout
+ *                  paragraphs puede incluir link { label, url } para mostrar un botón de acción.
  *                  (campos de cada tipo en AGENTS.md, sección 4)
  */
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
@@ -40,6 +41,10 @@ window.PORTFOLIO_DATA.projects = [
     cardMeta: 'Power BI · Datos sintéticos',
     license: 'MIT',
     links: { repo: 'https://github.com/begsbenny/pasivo-vacacional-bi', demo: '', notebook: '' },
+    headerDownload: {
+      label: 'Descargar .pbix (Power BI)',
+      url: 'https://github.com/begsbenny/pasivo-vacacional-bi/releases/latest'
+    },
     thumbnail: {
       src: 'assets/img/projects/pasivo-vacacional-thumb.webp',
       alt: 'Vista general del dashboard de pasivo vacacional en Power BI'
@@ -321,7 +326,7 @@ window.PORTFOLIO_DATA.projects = [
       },
       {
         id: 'data',
-        label: 'Datos',
+        label: 'Datos y archivos',
         blocks: [
           {
             type: 'table',
@@ -346,8 +351,19 @@ window.PORTFOLIO_DATA.projects = [
             ]
           },
           {
+            type: 'paragraphs',
+            title: 'Opción rápida (recomendada)',
+            items: [
+              'Descarga el archivo .pbix listo para explorar directamente en Power BI Desktop, sin clonar el repositorio ni configurar rutas.'
+            ],
+            link: {
+              label: 'Descargar .pbix (última versión)',
+              url: 'https://github.com/begsbenny/pasivo-vacacional-bi/releases/latest'
+            }
+          },
+          {
             type: 'list',
-            title: 'Cómo abrirlo',
+            title: 'Opción técnica (proyecto .pbip)',
             ordered: true,
             items: [
               'Instala Power BI Desktop (versión reciente). Si no puedes abrir el .pbip, activa la opción de proyectos de Power BI en Archivo > Opciones y configuración > Opciones > Características en versión preliminar.',

@@ -138,6 +138,11 @@
     // Cabecera del proyecto
     var headerActions = [];
     if (repo) headerActions.push(h('a', { class: 'btn btn-solid', href: repo, target: '_blank', rel: 'noopener' }, t('view_repo')));
+    var headerDownload = p.headerDownload || {};
+    var headerDownloadUrl = P.safeUrl(headerDownload.url);
+    if (headerDownloadUrl && headerDownload.label) {
+      headerActions.push(h('a', { class: 'btn', href: headerDownloadUrl, target: '_blank', rel: 'noopener noreferrer' }, headerDownload.label));
+    }
     box.appendChild(h('section', { class: 'page-head project-header' },
       h('p', null, h('a', { class: 'btn', href: 'projects.html' }, t('back_to_projects'))),
       h('h1', null, p.title),

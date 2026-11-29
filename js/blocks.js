@@ -29,7 +29,14 @@
   }
 
   R.paragraphs = function (b) {
-    return box(b, (b.items || []).map(function (x) { return h('p', null, x); }));
+    var content = (b.items || []).map(function (x) { return h('p', null, x); });
+    var url = b.link && P.safeUrl(b.link.url);
+    if (url && b.link.label) {
+      content.push(h('p', { class: 'actions' }, h('a', {
+        class: 'btn', href: url, target: '_blank', rel: 'noopener noreferrer'
+      }, b.link.label)));
+    }
+    return box(b, content);
   };
 
   R.list = function (b) {
