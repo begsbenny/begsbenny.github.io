@@ -35,11 +35,24 @@
 
   function setupMenu(button) {
     var nav = document.getElementById('site-nav');
+    function closeMenu() {
+      nav.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = t('menu');
+    }
+
     button.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? t('menu_close') : t('menu');
     });
+
+    var links = nav.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function () {
+        if (nav.classList.contains('open')) closeMenu();
+      });
+    }
   }
 
   function setMeta(info) {

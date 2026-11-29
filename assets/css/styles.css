@@ -138,6 +138,7 @@ img { max-width: 100%; height: auto; }
   overflow-wrap: anywhere;
 }
 .brand-logo { flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; }
+.brand-name-short { display: none; }
 .brand:hover { text-decoration: none; }
 
 #site-nav { order: 2; margin-left: auto; }
@@ -170,13 +171,24 @@ img { max-width: 100%; height: auto; }
 
 /* Pantallas angostas: el menú se pliega detrás del botón "Menú". */
 @media (max-width: 760px) {
-  .bar-in { flex-wrap: wrap; }
-  .brand { flex: 1 1 auto; min-width: 0; }
+  .bar-in { flex-wrap: wrap; gap: 8px; }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 6px; font-size: clamp(14px, 4vw, 16px); }
+  .brand-name-full { display: none; }
+  .brand-name-short { display: inline; white-space: nowrap; }
+  .bar-actions { flex: 0 0 auto; gap: 6px; margin-left: auto; }
   #site-nav { order: 4; flex-basis: 100%; margin-left: 0; display: none; }
   #site-nav.open { display: block; }
   #site-nav ul { flex-direction: column; gap: 0; }
   #site-nav a { display: block; padding: 12px 0; min-height: 44px; }
-  .menu-btn { display: inline-block; }
+  #site-nav a[aria-current='page'] {
+    padding: 12px 14px;
+    border-bottom: 0;
+    border-radius: 6px;
+    background: var(--bar-fg);
+    color: var(--bar);
+    font-weight: 700;
+  }
+  .menu-btn { display: inline-block; padding-inline: 10px; white-space: nowrap; }
 }
 
 /* ---------- Inicio ---------- */
@@ -644,6 +656,7 @@ a.cert-thumb:hover img { border-color: var(--fg); }
 .contact {
   display: flex;
   flex-wrap: wrap;
+  scroll-margin-top: 96px;
   justify-content: space-between;
   gap: 28px 40px;
   margin: 72px 0 48px;

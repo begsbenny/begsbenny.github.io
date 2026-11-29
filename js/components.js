@@ -11,6 +11,9 @@
 
   // ---------- Cabecera y pie ----------
   C.header = function (activePage) {
+    var profile = P.site.profile;
+    var fullName = profile.fullName || profile.shortName || '';
+    var shortName = profile.shortName || profile.fullName || '';
     var items = [
       { page: 'projects', section: 'projects', key: 'nav_projects', href: 'projects.html' },
       { page: 'experience', section: 'experience', key: 'nav_experience', href: 'experience.html' },
@@ -27,7 +30,8 @@
     return h('div', { class: 'wrap bar-in' },
       h('a', { class: 'brand', href: 'index.html' },
         h('img', { class: 'brand-logo', src: P.safeUrl('assets/icons/favicon.svg'), alt: '' }),
-        P.site.profile.fullName || P.site.profile.shortName || ''
+        h('span', { class: 'brand-name-full' }, fullName),
+        h('span', { class: 'brand-name-short' }, shortName)
       ),
       h('nav', { id: 'site-nav', 'aria-label': t('nav_label') }, h('ul', null, links)),
       h('div', { class: 'bar-actions' },
