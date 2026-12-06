@@ -18,6 +18,158 @@
     return list.map(fn);
   }
 
+  function showcaseProject(p, repo) {
+    var media = p.media || [];
+
+    function figure(item, className, loading, showCaption) {
+      var src = P.safeUrl(item && item.src);
+      if (!src) return null;
+      var fig = h('figure', { class: 'block-figure' + (className ? ' ' + className : '') });
+      var btn = h('button', {
+        type: 'button', class: 'gallery-thumb',
+        'aria-label': t('enlarge') + (item.alt ? ': ' + item.alt : ''),
+        title: t('enlarge')
+      });
+      btn.appendChild(h('img', { src: src, alt: item.alt || '', loading: loading }));
+      btn.addEventListener('click', function () {
+        C.imageViewer.show(src, item.alt || '', item.caption || '');
+      });
+      fig.appendChild(btn);
+      if (showCaption && item.caption) fig.appendChild(h('figcaption', null, item.caption));
+      return fig;
+    }
+
+    function section(id, title, content) {
+      return h('section', {
+        class: 'project-block showcase-section', id: id, 'aria-labelledby': id + '-title'
+      }, h('h2', { class: 'project-block-title', id: id + '-title' }, title), content);
+    }
+
+    function disclosure(title, content) {
+      return h('details', { class: 'showcase-disclosure' },
+        h('summary', null, title),
+        h('div', { class: 'showcase-disclosure-content' }, content));
+    }
+
+    var toolTags = p.tools && p.tools.length ? h('div', { class: 'showcase-tools' },
+      h('span', { class: 'showcase-tools-label' }, t('tools') + ':'),
+      h('ul', { class: 'showcase-tool-chips' }, p.tools.map(function (tool) {
+        return h('li', null, h('span', { class: 'showcase-tool-chip' }, tool));
+      }))) : null;
+    var heroVideo = null;
+    if (p.video && /^[\w-]{6,20}$/.test(p.video.youtubeId || '')) {
+      var videoPlayer = C.videoPlayer(p.video, p.title);
+      heroVideo = h('figure', { class: 'showcase-hero-video' },
+        videoPlayer,
+        p.showcase && p.showcase.videoCaption ? h('figcaption', null, p.showcase.videoCaption) : null);
+    }
+    var heroCopy = h('div', { class: 'showcase-hero-copy' },
+      h('a', { class: 'btn showcase-back', href: 'projects.html' }, t('back_to_projects')),
+      h('h1', null, p.title),
+      p.summary ? h('p', { class: 'lead' }, p.summary) : null,
+      p.badge ? h('p', { class: 'badges' }, h('span', { class: 'badge' }, p.badge)) : null,
+      toolTags,
+      repo ? h('p', { class: 'actions' }, h('a', { class: 'btn btn-solid', href: repo, target: '_blank', rel: 'noopener' }, t('view_repo'))) : null);
+    var showcase = h('div', { class: 'project-showcase' });
+    showcase.appendChild(h('section', { class: 'page-head project-header showcase-hero' }, heroCopy, heroVideo));
+    var content = h('div', { class: 'project-content showcase-content' });
+
+    var storyCards = [
+      { title: t('showcase_problem'), text: (p.problem || []).join(' ') },
+      { title: t('showcase_solution'), text: p.showcase && p.showcase.solution || p.summary || '' },
+      { title: t('showcase_result'), text: p.showcase && p.showcase.result || '' }
+    ].filter(function (item) { return item.text; });
+    content.appendChild(h('section', {
+      class: 'project-block showcase-triad', 'aria-label': t('showcase_problem') + ', ' + t('showcase_solution') + ', ' + t('showcase_result')
+    }, storyCards.map(function (item) {
+      return h('article', { class: 'showcase-card' }, h('h2', null, item.title), h('p', null, item.text));
+    })));
+
+    if (p.showcase && p.showcase.metrics && p.showcase.metrics.length) {
+      content.appendChild(section('showcase-metrics', t('showcase_metrics_title'),
+        h('ul', { class: 'showcase-metrics' }, p.showcase.metrics.map(function (metric) {
+          return h('li', null, h('strong', null, metric.value), h('span', null, metric.label));
+        }))));
+    }
+
+    if (p.features && p.features.length) {
+      content.appendChild(section('features', t('detail_features'), h('ul', { class: 'showcase-tool-grid' },
+        p.features.map(function (feature) {
+          var separator = feature.indexOf(':');
+          var title = separator >= 0 ? feature.slice(0, separator + 1) : '';
+          var text = separator >= 0 ? feature.slice(separator + 1).trim() : feature;
+          return h('li', null, h('article', { class: 'showcase-card showcase-tool' },
+            title ? h('h3', null, title) : null, h('p', null, text)));
+        }))));
+    }
+
+    var gallery = media.map(function (item) { return figure(item, '', 'lazy', true); }).filter(Boolean);
+    if (gallery.length) {
+      content.appendChild(section('media', t('detail_media'), h('div', { class: 'gallery showcase-gallery' }, gallery)));
+    }
+
+    if (p.showcase && p.showcase.proofs && p.showcase.proofs.length) {
+      content.appendChild(section('showcase-proof', t('showcase_proof_title'),
+        h('ul', { class: 'showcase-proof-grid' }, p.showcase.proofs.map(function (proof) {
+          return h('li', null, h('article', { class: 'showcase-card showcase-proof' },
+            h('h3', null, proof.title), proof.text ? h('p', null, proof.text) : null));
+        }))));
+    }
+
+    var accordions = [];
+    if (p.structure && p.structure.tree) {
+      accordions.push(disclosure(t('detail_structure'), [
+        p.structure.intro ? h('p', null, p.structure.intro) : null,
+        h('pre', { class: 'code', tabindex: '0' }, h('code', null, p.structure.tree))
+      ]));
+    }
+    if (p.decisions && p.decisions.length) {
+      accordions.push(disclosure(t('detail_decisions'), h('ul', null, p.decisions.map(function (decision) {
+        return h('li', null, decision);
+      }))));
+    }
+    if (p.run && p.run.commands && p.run.commands.length) {
+      accordions.push(disclosure(t('detail_run'), [
+        p.run.intro ? h('p', null, p.run.intro) : null,
+        h('pre', { class: 'code', tabindex: '0' }, h('code', null, p.run.commands.join('\n')))
+      ]));
+    }
+    var download = (p.downloads || []).filter(function (item) { return P.safeUrl(item.url); })[0];
+    var specRows = [
+      [t('spec_version'), p.version],
+      [t('spec_platform'), p.platform],
+      [t('spec_tools'), (p.tools || []).join(', ')],
+      [t('spec_license'), p.license]
+    ].filter(function (row) { return row[1]; });
+    var spec = h('dl', { class: 'showcase-specs' });
+    specRows.forEach(function (row) {
+      spec.appendChild(h('dt', null, row[0]));
+      spec.appendChild(h('dd', null, row[1]));
+    });
+    if (download && download.sha256) {
+      spec.appendChild(h('dt', null, t('check_download')));
+      spec.appendChild(h('dd', null,
+        h('code', { class: 'showcase-checksum' }, download.sha256),
+        h('p', { class: 'note' }, t('check_download_explanation'))));
+    }
+    accordions.push(disclosure(t('showcase_license_title'), spec));
+    content.appendChild(section('showcase-details', t('showcase_details_title'),
+      h('div', { class: 'showcase-accordions' }, accordions)));
+
+    if (download) {
+      var downloadMeta = [download.version ? 'v' + download.version : '', download.size].filter(Boolean).join(' · ');
+      content.appendChild(section('showcase-download', t('download_title'),
+        h('div', { class: 'panel showcase-download-card' },
+          h('div', { class: 'showcase-download-info' },
+            downloadMeta ? h('p', { class: 'meta' }, downloadMeta) : null,
+            download.note ? h('p', { class: 'note' }, download.note) : null),
+          h('a', { class: 'btn btn-solid', href: P.safeUrl(download.url), target: '_blank', rel: 'noopener' }, download.label || t('download_title')))));
+    }
+
+    showcase.appendChild(content);
+    return showcase;
+  }
+
   // ---------- Inicio (resumen) ----------
   pages.home = function (main) {
     var pr = P.site.profile;
@@ -135,26 +287,30 @@
     var repo = P.safeUrl(p.links && p.links.repo);
     var hasVideo = !!(p.video && /^[\w-]{6,20}$/.test(p.video.youtubeId || ''));
 
-    // Cabecera del proyecto
-    var headerActions = [];
-    if (repo) headerActions.push(h('a', { class: 'btn btn-solid', href: repo, target: '_blank', rel: 'noopener' }, t('view_repo')));
-    var headerDownload = p.headerDownload || {};
-    var headerDownloadUrl = P.safeUrl(headerDownload.url);
-    if (headerDownloadUrl && headerDownload.label) {
-      headerActions.push(h('a', { class: 'btn', href: headerDownloadUrl, target: '_blank', rel: 'noopener noreferrer' }, headerDownload.label));
+    if (p.id === 'documorph') {
+      box.appendChild(showcaseProject(p, repo));
+    } else {
+      // Cabecera compartida por el resto de proyectos.
+      var headerActions = [];
+      if (repo) headerActions.push(h('a', { class: 'btn btn-solid', href: repo, target: '_blank', rel: 'noopener' }, t('view_repo')));
+      var headerDownload = p.headerDownload || {};
+      var headerDownloadUrl = P.safeUrl(headerDownload.url);
+      if (headerDownloadUrl && headerDownload.label) {
+        headerActions.push(h('a', { class: 'btn', href: headerDownloadUrl, target: '_blank', rel: 'noopener noreferrer' }, headerDownload.label));
+      }
+      box.appendChild(h('section', { class: 'page-head project-header' },
+        h('p', null, h('a', { class: 'btn', href: 'projects.html' }, t('back_to_projects'))),
+        h('h1', null, p.title),
+        h('p', { class: 'lead' }, p.summary || ''),
+        p.tools && p.tools.length ? h('p', { class: 'tags' }, t('tools') + ': ' + p.tools.join(' · ')) : null,
+        p.badge ? h('p', { class: 'badges' }, h('span', { class: 'badge' }, p.badge)) : null,
+        headerActions.length ? h('p', { class: 'actions' }, headerActions) : null));
     }
-    box.appendChild(h('section', { class: 'page-head project-header' },
-      h('p', null, h('a', { class: 'btn', href: 'projects.html' }, t('back_to_projects'))),
-      h('h1', null, p.title),
-      h('p', { class: 'lead' }, p.summary || ''),
-      p.tools && p.tools.length ? h('p', { class: 'tags' }, t('tools') + ': ' + p.tools.join(' · ')) : null,
-      p.badge ? h('p', { class: 'badges' }, h('span', { class: 'badge' }, p.badge)) : null,
-      headerActions.length ? h('p', { class: 'actions' }, headerActions) : null));
 
     // Proyectos con pestañas (p. ej. de análisis de datos): las pestañas ocupan todo el ancho.
-    if (p.tabs && p.tabs.length) {
+    if (p.id !== 'documorph' && p.tabs && p.tabs.length) {
       box.appendChild(h('div', { class: 'project-content detail-tabs' }, P.blocks.tabs(p)));
-    } else {
+    } else if (p.id !== 'documorph') {
       // Columna principal
       var body = h('div', { class: 'detail-main' });
       function block(id, title, content) {

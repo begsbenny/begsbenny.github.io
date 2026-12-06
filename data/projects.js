@@ -474,7 +474,7 @@ window.PORTFOLIO_DATA.projects = [
     video: { youtubeId: '2_NqR8FgZXU' },
     visible: true,
     featured: true,
-    order: 1
+    order: 2
   },
   {
     id: 'syllable-generator',
@@ -557,8 +557,8 @@ window.PORTFOLIO_DATA.projects = [
     ],
     video: { youtubeId: 'bOfTW9_3SR4' },
     visible: true,
-    featured: true,
-    order: 2
+    featured: false,
+    order: 3
   },
 
   /* ---------- OCULTOS: se mostrarán cuando estén listos ---------- */
@@ -612,5 +612,127 @@ window.PORTFOLIO_DATA.projects = [
     featured: false,
     order: 6,
     links: { repo: '', demo: '', notebook: '' }
+  },
+
+  /* ---------- PROYECTOS PUBLICADOS ---------- */
+  {
+    id: 'documorph',
+    title: 'DOCUmorph',
+    category: 'tools',
+    summary: 'Aplicación de escritorio para trabajar con PDF e imágenes; los archivos se procesan en tu equipo, sin conexión ni cuentas.',
+    tools: ['Python', 'PySide6', 'PyMuPDF', 'pypdf', 'cryptography', 'QtAwesome'],
+    badge: 'Aplicación local · sin conexión',
+    cardMeta: 'Python · PySide6 · Windows',
+    showcase: {
+      metrics: [
+        { value: '8', label: 'herramientas' },
+        { value: '100 %', label: 'local' },
+        { value: 'AES-256', label: 'cifrado' },
+        { value: 'v0.1.0', label: 'versión' }
+      ],
+      solution: 'Una aplicación de escritorio moderna, con tema claro y oscuro, que reúne las utilidades esenciales para PDFs de forma 100 % local y sin conexión. Está diseñada con arquitectura modular («una herramienta = un archivo») para crecer de manera limpia y aislada, sin cuentas ni servidores.',
+      videoCaption: 'Demostración rápida de DOCUmorph en funcionamiento.',
+      result: 'Versión v0.1.0 (alfa) funcional y probada en Windows con 8 herramientas listas para usar, incluido cifrado AES-256, comparación visual y textual, y guardado seguro mediante archivos temporales. Viene empaquetada en un ejecutable independiente y preparada para seguir ampliándose.',
+      proofs: [
+        { title: 'Privacidad desde el diseño', text: 'Los PDF se procesan en el equipo, sin cuentas ni servidores.' },
+        { title: 'Arquitectura modular', text: 'Cada herramienta tiene un archivo independiente dentro de tools/ y la aplicación lo descubre al iniciar.' },
+        { title: 'Interfaz coherente', text: 'Las pantallas comparten componentes y permiten cambiar entre tema claro y oscuro.' },
+        { title: 'Guardado seguro', text: 'Los archivos se preparan en un temporal y se renombran al completar el guardado.' }
+      ]
+    },
+    version: '0.1.0',
+    platform: 'Windows',
+    license: 'GNU AGPL-3.0',
+    problem: [
+      'Tareas cotidianas con PDFs, como unir contratos, dividir documentos personales o proteger archivos, suelen resolverse subiendo información confidencial a servicios web de terceros. Al hacerlo, el archivo sale de tu equipo y su privacidad queda en manos de plataformas externas.'
+    ],
+    features: [
+      'Unir PDF: combina archivos, permite reordenar sus tarjetas y ajustar su tamaño con Ctrl + rueda.',
+      'Dividir PDF: crea documentos desde rangos de páginas configurables, incluso solapados, con miniaturas de sus límites.',
+      'Comparar PDF: muestra diferencias de texto y permite revisar páginas renderizadas lado a lado.',
+      'Ordenar páginas: reordena, gira, duplica o elimina páginas antes de guardar una copia.',
+      'Rotar PDF: gira todas las páginas o solo las elegidas, con vista previa.',
+      'Imágenes a PDF: combina imágenes en el orden elegido y permite configurar tamaño y orientación.',
+      'PDF a JPG: exporta cada página como imagen o extrae las imágenes incrustadas.',
+      'Proteger PDF: cifra documentos con contraseña usando AES-256.'
+    ],
+    structure: {
+      intro: 'Cada herramienta tiene un módulo independiente (un archivo por herramienta) dentro de tools/; la aplicación los descubre al iniciar y pueden reutilizar componentes compartidos.',
+      tree:
+        'documorph/\n' +
+        '├── app_info.py          Identidad y metadatos de la aplicación\n' +
+        '├── main.py              Punto de entrada\n' +
+        '├── requirements.txt\n' +
+        '├── build_exe.ps1        Genera el ejecutable de Windows\n' +
+        '├── LICENSE              GNU AGPL-3.0\n' +
+        '├── THIRD_PARTY_NOTICES.md\n' +
+        '├── assets/               Iconos de la aplicación\n' +
+        '├── docs/                 Logo, banner y capturas\n' +
+        '├── tests/                Pruebas automáticas\n' +
+        '├── ui/                   Ventana, tema, widgets y componentes\n' +
+        '└── tools/                Herramientas, descubiertas al iniciar'
+    },
+    decisions: [
+      'La lógica de procesamiento no depende de Qt, por lo que puede reutilizarse desde otros scripts.',
+      'Las miniaturas y operaciones largas corren en hilos aparte; las miniaturas usan caché y se cancelan solicitudes obsoletas.',
+      'Los colores se definen en ui/theme.py y el tema claro u oscuro se puede cambiar sin reiniciar.',
+      'Los PDF se guardan primero en un archivo temporal y se renombran al terminar para evitar resultados incompletos.'
+    ],
+    run: {
+      intro: 'Requiere Python 3.10 o superior. En Windows:',
+      commands: [
+        'git clone https://github.com/begsbenny/documorph.git',
+        'cd documorph',
+        'python -m venv .venv',
+        '.\\.venv\\Scripts\\Activate.ps1',
+        'python -m pip install -r requirements.txt',
+        'python main.py'
+      ]
+    },
+    downloads: [
+      {
+        label: 'Descargar para Windows',
+        url: 'https://github.com/begsbenny/documorph/releases/download/v0.1.0/DOCUmorph-v0.1.0-windows.zip',
+        platform: 'Windows',
+        version: '0.1.0',
+        size: '150,6 MB',
+        sha256: '5641de6719bf2bc3fd390232ea969a27bce215dbb84a386866bc101371b24973',
+        note: 'Descomprime el ZIP completo y abre DOCUmorph.exe. Windows SmartScreen puede mostrar «Windows protegió tu PC» porque el ejecutable no tiene firma digital; selecciona «Más información» y luego «Ejecutar de todos modos».'
+      }
+    ],
+    links: { repo: 'https://github.com/begsbenny/documorph', demo: '', notebook: '' },
+    thumbnail: {
+      src: 'assets/img/projects/documorph-2.webp',
+      alt: 'Herramienta Unir PDF de DOCUmorph con tarjetas de documentos y controles para reordenar archivos'
+    },
+    media: [
+      {
+        src: 'assets/img/projects/documorph-1.webp',
+        alt: 'Pantalla de inicio de DOCUmorph con la barra lateral de herramientas, el acceso al cambio de tema y una vista general de la aplicación',
+        caption: 'Pantalla de inicio con las ocho herramientas disponibles en la barra lateral.'
+      },
+      {
+        src: 'assets/img/projects/documorph-2.webp',
+        alt: 'Herramienta Unir PDF con tarjetas de documentos, miniaturas de páginas y controles para reordenar archivos',
+        caption: 'Las tarjetas muestran las primeras páginas y se pueden reordenar arrastrándolas.'
+      },
+      {
+        src: 'assets/img/projects/documorph-4.webp',
+        alt: 'Herramienta Dividir PDF con varios cortes y controles para elegir las páginas inicial y final',
+        caption: 'Define varios cortes con sus páginas de inicio y fin.'
+      },
+      {
+        src: 'assets/img/projects/documorph-3.webp',
+        alt: 'Herramienta Comparar PDF con diferencias de texto resaltadas en rojo y verde',
+        caption: 'La comparación de texto resalta las líneas eliminadas y añadidas.'
+      }
+    ],
+    video: {
+      youtubeId: 'H9UtC1su6jA',
+      poster: { src: 'assets/img/projects/documorph-1.webp', alt: 'Vista previa de la demostración de DOCUmorph' }
+    },
+    visible: true,
+    featured: true,
+    order: 1
   }
 ];
