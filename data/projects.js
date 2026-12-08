@@ -39,6 +39,7 @@ window.PORTFOLIO_DATA.projects = [
     tools: ['Power BI', 'DAX', 'Power Query (M)', 'Excel'],
     badge: 'Datos 100 % sintéticos',
     cardMeta: 'Dashboard · Datos sintéticos',
+    showcase: { heroOnly: true },
     license: 'MIT',
     links: { repo: 'https://github.com/begsbenny/pasivo-vacacional-bi', demo: '', notebook: '' },
     headerDownload: {
@@ -61,6 +62,13 @@ window.PORTFOLIO_DATA.projects = [
           {
             type: 'callout',
             text: 'Proyecto personal con datos 100 % sintéticos. Ninguna persona, DNI, correo, cliente ni empresa es real.'
+          },
+          {
+            type: 'image',
+            title: 'Dashboard ejecutivo',
+            src: 'assets/img/projects/pasivo-vacacional-dashboard.webp',
+            alt: 'Dashboard ejecutivo de seguimiento de pasivo vacacional, con filtros arriba, cinco tarjetas, evolución mensual, antigüedad del pasivo, pasivo por área y personas por nivel de riesgo',
+            caption: 'Vista ejecutiva con corte a agosto de 2026.'
           },
           {
             type: 'stats',
@@ -171,14 +179,6 @@ window.PORTFOLIO_DATA.projects = [
               },
               { x: 41.2, y: 64.2, label: 'Personas por nivel de riesgo', text: 'Distribución en Bajo, Medio, Alto y Muy alto.' }
             ]
-          },
-          {
-            type: 'video',
-            title: 'Demostración',
-            video: {
-              youtubeId: 'oUNy_kq1-_s',
-              poster: { src: 'assets/img/projects/pasivo-vacacional-poster.webp', alt: '' }
-            }
           },
           {
             type: 'table',

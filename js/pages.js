@@ -18,6 +18,36 @@
     return list.map(fn);
   }
 
+  function showcaseHero(p, repo) {
+    var toolTags = p.tools && p.tools.length ? h('div', { class: 'showcase-tools' },
+      h('span', { class: 'showcase-tools-label' }, t('tools') + ':'),
+      h('ul', { class: 'showcase-tool-chips' }, p.tools.map(function (tool) {
+        return h('li', null, h('span', { class: 'showcase-tool-chip' }, tool));
+      }))) : null;
+    var heroVideo = null;
+    if (p.video && /^[\w-]{6,20}$/.test(p.video.youtubeId || '')) {
+      var videoPlayer = C.videoPlayer(p.video, p.title);
+      heroVideo = h('figure', { class: 'showcase-hero-video' },
+        videoPlayer,
+        p.showcase && p.showcase.videoCaption ? h('figcaption', null, p.showcase.videoCaption) : null);
+    }
+    var actions = [];
+    if (repo) actions.push(h('a', { class: 'btn btn-solid', href: repo, target: '_blank', rel: 'noopener' }, t('view_repo')));
+    var headerDownload = p.headerDownload || {};
+    var headerDownloadUrl = P.safeUrl(headerDownload.url);
+    if (headerDownloadUrl && headerDownload.label) {
+      actions.push(h('a', { class: 'btn', href: headerDownloadUrl, target: '_blank', rel: 'noopener noreferrer' }, headerDownload.label));
+    }
+    var heroCopy = h('div', { class: 'showcase-hero-copy' },
+      h('a', { class: 'btn showcase-back', href: 'projects.html' }, t('back_to_projects')),
+      h('h1', null, p.title),
+      p.summary ? h('p', { class: 'lead' }, p.summary) : null,
+      p.badge ? h('p', { class: 'badges' }, h('span', { class: 'badge' }, p.badge)) : null,
+      toolTags,
+      actions.length ? h('p', { class: 'actions' }, actions) : null);
+    return h('section', { class: 'page-head project-header showcase-hero' }, heroCopy, heroVideo);
+  }
+
   function showcaseProject(p, repo) {
     var media = p.media || [];
 
@@ -51,27 +81,8 @@
         h('div', { class: 'showcase-disclosure-content' }, content));
     }
 
-    var toolTags = p.tools && p.tools.length ? h('div', { class: 'showcase-tools' },
-      h('span', { class: 'showcase-tools-label' }, t('tools') + ':'),
-      h('ul', { class: 'showcase-tool-chips' }, p.tools.map(function (tool) {
-        return h('li', null, h('span', { class: 'showcase-tool-chip' }, tool));
-      }))) : null;
-    var heroVideo = null;
-    if (p.video && /^[\w-]{6,20}$/.test(p.video.youtubeId || '')) {
-      var videoPlayer = C.videoPlayer(p.video, p.title);
-      heroVideo = h('figure', { class: 'showcase-hero-video' },
-        videoPlayer,
-        p.showcase && p.showcase.videoCaption ? h('figcaption', null, p.showcase.videoCaption) : null);
-    }
-    var heroCopy = h('div', { class: 'showcase-hero-copy' },
-      h('a', { class: 'btn showcase-back', href: 'projects.html' }, t('back_to_projects')),
-      h('h1', null, p.title),
-      p.summary ? h('p', { class: 'lead' }, p.summary) : null,
-      p.badge ? h('p', { class: 'badges' }, h('span', { class: 'badge' }, p.badge)) : null,
-      toolTags,
-      repo ? h('p', { class: 'actions' }, h('a', { class: 'btn btn-solid', href: repo, target: '_blank', rel: 'noopener' }, t('view_repo'))) : null);
     var showcase = h('div', { class: 'project-showcase' });
-    showcase.appendChild(h('section', { class: 'page-head project-header showcase-hero' }, heroCopy, heroVideo));
+    showcase.appendChild(showcaseHero(p, repo));
     var content = h('div', { class: 'project-content showcase-content' });
 
     var storyCards = [
@@ -291,8 +302,13 @@
     var repo = P.safeUrl(p.links && p.links.repo);
     var hasVideo = !!(p.video && /^[\w-]{6,20}$/.test(p.video.youtubeId || ''));
 
-    if (p.showcase) {
+    var showcaseHeroOnly = !!(p.showcase && p.showcase.heroOnly);
+
+    if (p.showcase && !showcaseHeroOnly) {
       box.appendChild(showcaseProject(p, repo));
+    } else if (showcaseHeroOnly) {
+      box.classList.add('project-showcase');
+      box.appendChild(showcaseHero(p, repo));
     } else {
       // Cabecera compartida por el resto de proyectos.
       var headerActions = [];
@@ -312,7 +328,7 @@
     }
 
     // Proyectos con pestañas (p. ej. de análisis de datos): las pestañas ocupan todo el ancho.
-    if (!p.showcase && p.tabs && p.tabs.length) {
+    if ((!p.showcase || showcaseHeroOnly) && p.tabs && p.tabs.length) {
       box.appendChild(h('div', { class: 'project-content detail-tabs' }, P.blocks.tabs(p)));
     } else if (!p.showcase) {
       // Columna principal
