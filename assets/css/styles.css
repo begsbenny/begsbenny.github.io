@@ -725,6 +725,7 @@ a.cert-thumb:hover img { border-color: var(--fg); }
 .showcase-metrics span { color: var(--muted); font-size: 13.5px; }
 .showcase-tool-grid,
 .showcase-proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.showcase-tool-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .project-showcase .project-block ul.showcase-metrics { max-width: none; margin: 0; padding: 0; list-style: none; }
 .project-showcase .project-block ul.showcase-tool-grid:not(.stats):not(.legend),
 .project-showcase .project-block ul.showcase-proof-grid:not(.stats):not(.legend) { max-width: none; margin: 0; padding: 0; list-style: none; }

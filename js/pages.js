@@ -93,7 +93,11 @@
     }
 
     if (p.features && p.features.length) {
-      content.appendChild(section('features', t('detail_features'), h('ul', { class: 'showcase-tool-grid' },
+      var featureGridClass = 'showcase-tool-grid';
+      if (p.showcase && p.showcase.featureColumns === 3) {
+        featureGridClass += ' showcase-tool-grid--three';
+      }
+      content.appendChild(section('features', t('detail_features'), h('ul', { class: featureGridClass },
         p.features.map(function (feature) {
           var separator = feature.indexOf(':');
           var title = separator >= 0 ? feature.slice(0, separator + 1) : '';
@@ -287,7 +291,7 @@
     var repo = P.safeUrl(p.links && p.links.repo);
     var hasVideo = !!(p.video && /^[\w-]{6,20}$/.test(p.video.youtubeId || ''));
 
-    if (p.id === 'documorph') {
+    if (p.showcase) {
       box.appendChild(showcaseProject(p, repo));
     } else {
       // Cabecera compartida por el resto de proyectos.
@@ -308,9 +312,9 @@
     }
 
     // Proyectos con pestañas (p. ej. de análisis de datos): las pestañas ocupan todo el ancho.
-    if (p.id !== 'documorph' && p.tabs && p.tabs.length) {
+    if (!p.showcase && p.tabs && p.tabs.length) {
       box.appendChild(h('div', { class: 'project-content detail-tabs' }, P.blocks.tabs(p)));
-    } else if (p.id !== 'documorph') {
+    } else if (!p.showcase) {
       // Columna principal
       var body = h('div', { class: 'detail-main' });
       function block(id, title, content) {

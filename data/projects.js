@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA.projects = [
     summary: 'Dashboard ejecutivo para controlar el pasivo vacacional de una empresa: cuántos días de vacaciones acumulan los colaboradores, cuánto cuesta ese pasivo, qué parte está vencida y quiénes están en riesgo.',
     tools: ['Power BI', 'DAX', 'Power Query (M)', 'Excel'],
     badge: 'Datos 100 % sintéticos',
-    cardMeta: 'Power BI · Datos sintéticos',
+    cardMeta: 'Dashboard · Datos sintéticos',
     license: 'MIT',
     links: { repo: 'https://github.com/begsbenny/pasivo-vacacional-bi', demo: '', notebook: '' },
     headerDownload: {
@@ -398,51 +398,61 @@ window.PORTFOLIO_DATA.projects = [
     id: 'operations-generator',
     title: 'Generador de operaciones',
     category: 'tools',
-    summary: 'Genera sumas, restas, multiplicaciones y divisiones exactas en formato vertical, con la dificultad ajustable por cifras y valor máximo.',
+    summary: 'Aplicación de escritorio para generar sumas, restas, multiplicaciones y divisiones exactas en formato vertical, con dificultad ajustable y apoyo de facilitación.',
     tools: ['Python', 'CustomTkinter', 'PyInstaller', 'pytest'],
-    badge: 'App de escritorio',
+    badge: 'Aplicación local · sin conexión',
+    cardMeta: 'Práctica de cálculo · Windows',
+    showcase: {
+      featureColumns: 3,
+      solution: 'Una aplicación de escritorio en formato vertical familiar, con controles para definir cifras, operación y valor máximo. Las guías laterales y el código junto al botón ayudan a quien facilita a orientar sin resolver cada ejercicio sobre la marcha.',
+      videoCaption: 'Demostración rápida del Generador de Operaciones en funcionamiento.',
+      result: 'Versión 1.1.1 probada en Windows. Las divisiones son exactas, las restas no producen resultados negativos y cada ejercicio se muestra primero sin respuesta para revelarla al presionar Enter otra vez. Lo indicado sobre su uso responde a observaciones de práctica, no a resultados de un estudio.',
+      proofs: [
+        { title: 'Lógica separada y comprobable', text: 'La generación e interpretación de campos usa Python puro, sin dependencias visuales, y se prueba sin abrir ventanas.' },
+        { title: 'Divisiones exactas por construcción', text: 'Construye cada división a partir del divisor y el cociente, sin probar dividendos al azar hasta encontrar uno divisible.' },
+        { title: 'Código de apoyo para facilitar', text: 'Traduce el resultado a letras y muestra una cuadrícula de referencia para que quien facilita pueda orientar sin resolverlo mentalmente.' },
+        { title: 'Presentación estable', text: 'Reserva espacio para el resultado más largo posible, evitando que la operación cambie de posición entre ejercicios.' }
+      ]
+    },
     version: '1.1.1',
     platform: 'Windows',
     license: 'MIT',
-    usage: 'Taller de lectoescritura y cálculo, durante mis prácticas de Psicología',
     problem: [
-      'Había que ofrecer ejercicios nuevos al instante, para que varias personas participaran sin depender de que yo escribiera cada ejemplo en la pizarra.'
-    ],
-    context: [
-      'Lo desarrollé durante mis prácticas de Psicología en un centro de salud mental comunitario, para el taller de lectoescritura y cálculo, del que yo era responsable. El taller tenía dos sesiones de una hora con los mismos participantes, y esta aplicación se usaba en la parte de práctica, dentro de un proceso con más actividades.',
-      'Tener los ejercicios listos al instante buscaba agilizar la participación de todos y, al ser una actividad en computadora, invitar a participar a más personas. A veces yo dirigía la actividad; otras, cuando había otros internos, daba las indicaciones y me sentaba a apoyar de forma individual a algunos participantes mientras otra persona dirigía esta parte.',
-      'Lo usé en un taller de cálculo, proyectado con laptop y proyector, para practicar con ejercicios nuevos al instante.'
+      'Plantear operaciones en la pizarra, esperar respuestas y verificar cálculos largos consumía tiempo de sesión; además, requería que el facilitador resolviera mentalmente cada ejercicio para guiar a los participantes.'
     ],
     features: [
-      'Cifras de arriba y de abajo, y valor máximo ajustables, para cambiar la dificultad.',
-      'Suma, resta, multiplicación y división. La resta nunca da negativo y la división siempre es exacta.',
-      'Primer Enter: la operación con el resultado oculto. Segundo Enter: el resultado.',
-      'Colores por posición: unidades azul, decenas rojo y centenas verde; el ciclo se repite.',
-      'Ayuda para quien dirige la actividad: el resultado en letras (1 = a … 9 = i; el 0 se marca con ?) y una cuadrícula de 3×3, para conocerlo de antemano y orientar al participante.',
-      'Zoom con la rueda del ratón. Funciona sin conexión y no guarda ni envía datos de quienes participan.'
+      'Ajuste de dificultad: permite configurar el número de cifras (arriba y abajo) y el valor máximo para adaptar el nivel de cada ejercicio.',
+      'Cuatro operaciones básicas: genera sumas, restas (sin resultados negativos), multiplicaciones y divisiones (siempre exactas sin residuo).',
+      'Presentación en dos tiempos: primer Enter muestra la operación con resultado oculto; segundo Enter revela la respuesta.',
+      'Colores por posición: resalta unidades (azul), decenas (rojo) y centenas (verde) en ciclo para facilitar el valor posicional.',
+      'Código de apoyo al facilitador: muestra el resultado cifrado en letras (1=a..9=i, 0=?) y una cuadrícula de referencia rápida.',
+      'Ajuste dinámico y zoom: reserva espacio de fila para evitar desplazamientos al generar nuevas operaciones y permite zoom con la rueda del ratón.'
     ],
     structure: {
-      intro: 'La lógica es Python puro y está separada de la interfaz, con pruebas automáticas en pytest.',
+      intro: 'La lógica de generación e interpretación de parámetros es Python puro (src/operaciones/logic.py) sin dependencias de GUI, cubierta por pruebas automáticas con pytest.',
       tree:
-        'src/operaciones/\n' +
-        '├── __init__.py   Versión, autor y fecha\n' +
-        '├── config.py     Constantes, colores, tema y valores por defecto\n' +
-        '├── logic.py      Generación de operaciones e interpretación de los campos (Python puro)\n' +
-        '├── gui.py        Clase OperacionesApp (CustomTkinter)\n' +
-        '├── recursos.py   Carga del icono\n' +
-        '├── __main__.py   Arranque\n' +
-        '└── assets/       Icono\n' +
-        'tests/            Pruebas\n' +
-        'scripts/          build_exe.py (genera el ejecutable)'
+        'generador-operaciones/\n' +
+        '├── src/operaciones/\n' +
+        '│   ├── __init__.py   Versión, autor y fecha\n' +
+        '│   ├── config.py     Constantes, colores, tema y valores por defecto\n' +
+        '│   ├── logic.py      Generación e interpretación de campos (Python puro)\n' +
+        '│   ├── gui.py        Interfaz en CustomTkinter\n' +
+        '│   ├── recursos.py   Carga del icono\n' +
+        '│   ├── __main__.py   Arranque del paquete\n' +
+        '│   └── assets/       Icono\n' +
+        '├── tests/            Pruebas automáticas\n' +
+        '├── scripts/          build_exe.py\n' +
+        '├── docs/             Capturas del proyecto\n' +
+        '└── run.py            Lanzador'
     },
     decisions: [
-      'La generación de operaciones no depende de la interfaz, así se puede probar sin abrir la ventana.',
-      'Código organizado como paquete (src/operaciones) y sin variables globales.',
-      'Las divisiones tienen un tope de intentos: si los parámetros no permiten una división exacta, el programa falla con un error en lugar de bloquearse.',
-      'Privacidad desde el diseño: funciona sin conexión y no guarda ni envía datos de quienes participan.'
+        'Lógica matemática independiente de la interfaz gráfica para permitir pruebas unitarias con pytest.',
+        'Generación de divisiones construidas mediante multiplicación directa (divisor × cociente) en lugar de bucles de búsqueda aleatoria para evitar bloqueos.',
+        'Reserva de espacio dinámico según la longitud máxima esperada para evitar el parpadeo o desplazamiento de la pantalla al generar nuevos ejercicios.',
+        'Fuente monoespaciada con resaltado de color por columna para distinguir unidades, decenas y centenas.'
     ],
     run: {
-      intro: 'Requiere Python 3.10 o superior. En Windows:',
+      intro: 'Requiere Python 3.10 o superior en Windows:',
       commands: [
         'git clone https://github.com/begsbenny/generador-operaciones.git',
         'cd generador-operaciones',
@@ -450,26 +460,27 @@ window.PORTFOLIO_DATA.projects = [
         '.venv\\Scripts\\activate',
         'pip install -e ".[dev]"',
         'python run.py',
-        'pytest    # pruebas'
+        'pytest    # ejecuta las pruebas automáticas'
       ]
     },
     downloads: [
       {
-        label: 'Descargar para Windows',
+        label: 'Descargar para Windows (v1.1.1)',
         url: 'https://github.com/begsbenny/generador-operaciones/releases/download/v1.1.1/GeneradorOperaciones-v1.1.1-windows.zip',
         platform: 'Windows',
         version: '1.1.1',
-        size: '10,9 MB',
+        size: '11,5 MB',
         sha256: '5219547be084f9e6a257d83cd605a58dabf1e1ab4210b4fda8f90adb91f07de8',
-        note: 'Descomprime la carpeta y abre GeneradorOperaciones.exe, con todos los archivos juntos. Windows SmartScreen puede mostrar un aviso porque el programa no tiene firma digital: pulsa «Más información» y luego «Ejecutar de todas formas».'
+        note: 'Descomprime la carpeta y ejecuta GeneradorOperaciones.exe. Si Windows SmartScreen muestra un aviso de ejecutable no firmado, selecciona «Más información» y luego «Ejecutar de todas formas».'
       }
     ],
     links: { repo: 'https://github.com/begsbenny/generador-operaciones', demo: '', notebook: '' },
     thumbnail: { src: 'assets/img/projects/operations-thumb.webp', alt: 'Generador de operaciones mostrando la suma 28 más 97 igual a 125 con colores por posición' },
     media: [
-      { src: 'assets/img/projects/operations-1.webp', alt: 'Operación 128 dividido entre 64 con el resultado oculto', caption: 'Primer Enter: la operación con el resultado oculto. Cada dígito toma un color según su posición.' },
-      { src: 'assets/img/projects/operations-2.webp', alt: 'Operación 128 dividido entre 64 con el resultado 2', caption: 'Segundo Enter: se muestra el resultado.' },
-      { src: 'assets/img/projects/operations-3.webp', alt: 'Resta de cinco cifras: 15763 menos 735 igual a 15028', caption: 'Con más cifras, los colores se repiten en ciclo.' }
+      { src: 'assets/img/projects/operations-1.webp', alt: 'Generador de operaciones mostrando la suma 28 más 97 con el resultado oculto', caption: 'Suma antes de revelar la respuesta: el código «abe» permite consultar 125 sin interrumpir el ejercicio.' },
+      { src: 'assets/img/projects/operations-3.webp', alt: 'Generador de operaciones mostrando 15763 menos 735 igual a 15028', caption: 'Resta con números grandes y colores por valor posicional.' },
+      { src: 'assets/img/projects/operations-4.webp', alt: 'Generador de operaciones mostrando 63 por 3 igual a 189', caption: 'Multiplicación con alineación a la derecha para mantener las unidades en la misma columna.' },
+      { src: 'assets/img/projects/operations-5.webp', alt: 'Generador de operaciones mostrando la división 128 entre 64 igual a 2', caption: 'División exacta: siempre genera resultados enteros sin residuo.' }
     ],
     video: { youtubeId: '2_NqR8FgZXU' },
     visible: true,
@@ -480,53 +491,58 @@ window.PORTFOLIO_DATA.projects = [
     id: 'syllable-generator',
     title: 'Generador de sílabas',
     category: 'tools',
-    summary: 'Genera palabras con sílabas al azar (consonante + vocal), con las consonantes a practicar a elección y color por vocal.',
+    summary: 'Aplicación de escritorio que genera al instante secuencias de sílabas adaptadas para practicar lectura; texto grande, colores por vocal y sin conexión.',
     tools: ['Python', 'CustomTkinter', 'PyInstaller', 'pytest'],
-    badge: 'App de escritorio',
+    badge: 'Aplicación local · sin conexión',
+    cardMeta: 'Apoyo a la lectura · Windows',
+    showcase: {
+      featureColumns: 3,
+      solution: 'Una aplicación de escritorio limpia con la palabra centrada y controles sencillos para variar la cantidad de sílabas y las consonantes al instante, facilitando la práctica individual o proyectada sin borrar ni reescribir en la pizarra.',
+      videoCaption: 'Demostración rápida del Generador de Sílabas en funcionamiento.',
+      result: 'Versión v1.2.1 probada en contexto real de taller. Permite graduar el nivel desde 2 sílabas simples hasta grupos complejos (ch, ll, cr, tr), con diferenciación visual por colores y respuesta inmediata con una sola tecla. Lo indicado sobre su uso responde a observaciones de práctica, no a resultados de un estudio.',
+      proofs: [
+        { title: 'Legibilidad ajustable', text: 'La palabra permanece centrada al cambiar el tamaño del texto con la rueda del ratón, lo que permite ajustarla a una pantalla o proyección.' },
+        { title: 'Arquitectura desacoplada', text: 'La generación y segmentación silábica (logic.py) son Python puro, totalmente independientes de la interfaz gráfica.' },
+        { title: 'Tipografía pedagógica integrada', text: 'La fuente Andika se incluye en el paquete para no depender de una instalación externa; si no se puede cargar, la aplicación recurre a Verdana.' },
+        { title: 'Reglas ortográficas del español', text: '«Qu» y «gu» se combinan solo con «e» o «i»; los dígrafos y grupos consonánticos se colorean junto con su vocal.' }
+      ]
+    },
     version: '1.2.1',
     platform: 'Windows',
-    license: 'MIT (la fuente Andika, SIL OFL 1.1)',
-    usage: 'Taller de lectoescritura y cálculo, durante mis prácticas de Psicología',
+    license: 'MIT (fuente Andika bajo SIL OFL 1.1)',
     problem: [
-      'Había que ofrecer ejercicios nuevos al instante, para que varias personas participaran sin depender de que yo escribiera cada ejemplo en la pizarra.'
-    ],
-    context: [
-      'Lo desarrollé durante mis prácticas de Psicología en un centro de salud mental comunitario, para el taller de lectoescritura y cálculo, del que yo era responsable. El taller tenía dos sesiones de una hora con los mismos participantes, y esta aplicación se usaba en la parte de práctica de lectura, dentro de un proceso con más actividades.',
-      'Tener las palabras listas al instante buscaba agilizar la participación de todos y, al ser una actividad en computadora, invitar a participar a más personas. A veces yo dirigía la actividad; otras, cuando había otros internos, daba las indicaciones y me sentaba a apoyar de forma individual a algunos participantes mientras otra persona dirigía esta parte.',
-      'Lo usé en un taller de lectoescritura, proyectado con laptop y proyector, para practicar con ejercicios nuevos al instante.'
+      'Escribir ejemplos en la pizarra, borrar y adaptar el ejercicio al ritmo de cada participante consumía tiempo valioso de sesión, dificultando mantener una dinámica fluida cuando existían niveles de lectura heterogéneos.'
     ],
     features: [
-      'Se elige cuántas sílabas tiene cada palabra.',
-      '35 consonantes y grupos para practicar: simples, ch, ll, ñ, qu, gu y grupos como cr, fr o tr. Con pocas consonantes el ejercicio es más fácil.',
-      'Vocal sola opcional, además de consonante más vocal.',
-      'Modo coloreado: cada sílaba toma el color de su vocal (a azul, e rojo, i naranja, o verde, u morado).',
-      'Modo balanceado: dentro de una palabra evita repetir vocales mientras sea posible.',
-      'Generar con el botón o con Enter, sin repetir la palabra anterior. Zoom con la rueda del ratón.',
-      'Funciona sin conexión y no guarda ni envía datos de quienes participan.'
+      'Cantidad de sílabas: configura la longitud de la palabra (desde 1 hasta 5 o más sílabas) para graduar la dificultad del ejercicio.',
+      'Selección de consonantes: permite elegir entre 35 opciones, desde consonantes simples hasta dígrafos (ch, ll, qu, gu) y grupos consonánticos (cr, fr, tr).',
+      'Modo coloreado: asigna un color distintivo a cada vocal (a azul, e rojo, i naranja, o verde, u morado) para facilitar la asociación visual.',
+      'Modo balanceado: distribuye las vocales evitando repetirlas dentro de una misma palabra mientras sea posible.',
+      'Inclusión de vocal sola: opción para incluir vocales independientes al inicio o dentro de las combinaciones silábicas.',
+      'Generación instantánea: genera combinaciones sin repetir la palabra anterior mediante el botón o la tecla Enter, con zoom mediante rueda del ratón.'
     ],
     structure: {
-      intro: 'La lógica es Python puro y está separada de la interfaz, con pruebas automáticas en pytest.',
+      intro: 'La lógica de generación silábica es Python puro (src/silabas/logic.py) desacoplada de la interfaz gráfica (gui.py), lo que permite ejecutar pruebas unitarias automáticas sin abrir ventanas.',
       tree:
         'src/silabas/\n' +
-        '├── __init__.py   Versión, autor y fecha\n' +
-        '├── config.py     Constantes, colores, tema y valores por defecto\n' +
+        '├── __init__.py   Metadatos, versión y autor\n' +
+        '├── config.py     Constantes, paleta de colores y ajustes\n' +
         '├── logic.py      Generación de palabras y segmentación (Python puro)\n' +
-        '├── gui.py        Clase SilabasApp (CustomTkinter)\n' +
-        '├── recursos.py   Carga de la fuente Andika y del icono\n' +
-        '├── __main__.py   Arranque\n' +
-        '└── assets/       Icono y fonts/ (Andika, con su licencia)\n' +
-        'tests/            Pruebas\n' +
-        'scripts/          build_exe.py (genera el ejecutable)'
+        '├── gui.py        Interfaz de usuario en CustomTkinter\n' +
+        '├── recursos.py   Carga de fuente Andika e icono empaquetado\n' +
+        '├── __main__.py   Punto de entrada del paquete\n' +
+        '└── assets/       Icono y tipografía Andika (SIL OFL 1.1)\n' +
+        'tests/            Pruebas unitarias automáticas con pytest\n' +
+        'scripts/          build_exe.py (empaquetado independiente con PyInstaller)'
     },
     decisions: [
-      'La generación de palabras no depende de la interfaz, así se puede probar sin abrir la ventana.',
-      'Código organizado como paquete (src/silabas) y sin variables globales.',
-      'Los grupos qu y gu se dibujan junto a su vocal (e o i) con el color de esa vocal.',
-      'La palabra se muestra con la fuente Andika, incluida en el programa, para no depender de fuentes instaladas. Se distribuye con su licencia (SIL OFL 1.1) y un archivo de avisos de terceros.',
-      'Privacidad desde el diseño: funciona sin conexión y no guarda ni envía datos de quienes participan.'
+      'Lógica de generación y segmentación separada de la interfaz gráfica para probarla con pytest sin abrir ventanas.',
+      'Inclusión de la tipografía libre Andika dentro del empaquetado para asegurar legibilidad pedagógica sin requerir instalación en el sistema.',
+      'Centrado exacto en pantalla mediante cálculo dinámico de caja delimitadora (bbox) para mantener la palabra centrada incluso al aplicar zoom.',
+      'Aplicación de reglas de combinación y coloreado: qu y gu solo se combinan con e o i; los dígrafos y grupos consonánticos se colorean junto con su vocal.'
     ],
     run: {
-      intro: 'Requiere Python 3.10 o superior. En Windows:',
+      intro: 'Requiere Python 3.10 o superior en Windows:',
       commands: [
         'git clone https://github.com/begsbenny/generador-silabas.git',
         'cd generador-silabas',
@@ -534,26 +550,27 @@ window.PORTFOLIO_DATA.projects = [
         '.venv\\Scripts\\activate',
         'pip install -e ".[dev]"',
         'python run.py',
-        'pytest    # pruebas'
+        'pytest    # ejecuta las pruebas automáticas'
       ]
     },
     downloads: [
       {
-        label: 'Descargar para Windows',
+        label: 'Descargar para Windows (v1.2.1)',
         url: 'https://github.com/begsbenny/generador-silabas/releases/download/v1.2.1/GeneradorSilabas-v1.2.1-windows.zip',
         platform: 'Windows',
         version: '1.2.1',
         size: '11,6 MB',
         sha256: '46c9d58f577cd31cf1bbfb28696d35d7d26f25c9541ede5d957b0da70dfe7388',
-        note: 'Descomprime la carpeta y abre GeneradorSilabas.exe, con todos los archivos juntos. Windows SmartScreen puede mostrar un aviso porque el programa no tiene firma digital: pulsa «Más información» y luego «Ejecutar de todas formas».'
+        note: 'Descomprime la carpeta y ejecuta GeneradorSilabas.exe. Si Windows SmartScreen muestra un aviso de ejecutable no firmado, selecciona «Más información» y luego «Ejecutar de todas formas».'
       }
     ],
     links: { repo: 'https://github.com/begsbenny/generador-silabas', demo: '', notebook: '' },
-    thumbnail: { src: 'assets/img/projects/syllables-thumb.webp', alt: 'Generador de sílabas mostrando la palabra titutatote con un color por vocal' },
+    thumbnail: { src: 'assets/img/projects/syllables-thumb.webp', alt: 'Generador de sílabas mostrando la palabra titutatote de cinco sílabas con colores por vocal' },
     media: [
-      { src: 'assets/img/projects/syllables-1.webp', alt: 'Palabra cuquijo en blanco, con las consonantes c, j y qu marcadas', caption: 'Con el modo coloreado apagado, el texto va en blanco. Aquí con c, j y qu marcadas.' },
-      { src: 'assets/img/projects/syllables-2.webp', alt: 'Palabra semume con un color por vocal', caption: 'Modo coloreado: cada sílaba toma el color de su vocal.' },
-      { src: 'assets/img/projects/syllables-3.webp', alt: 'Palabra guichagueko con las consonantes ch, k y gu marcadas', caption: 'Modo balanceado: evita repetir vocales dentro de la palabra.' }
+      { src: 'assets/img/projects/syllables-1.webp', alt: 'Generador de sílabas en modo coloreado mostrando la palabra mamemi', caption: 'Modo coloreado: asigna un color único a cada vocal para apoyar la discriminación visual.' },
+      { src: 'assets/img/projects/syllables-2.webp', alt: 'Generador de sílabas en nivel inicial mostrando la palabra mase de dos sílabas', caption: 'Nivel inicial: palabras de dos sílabas simples para comenzar la práctica.' },
+      { src: 'assets/img/projects/syllables-3.webp', alt: 'Generador de sílabas mostrando la palabra titutatote de cinco sílabas en modo balanceado', caption: 'Modo balanceado: 5 sílabas combinando las cinco vocales sin repetir.' },
+      { src: 'assets/img/projects/syllables-4.webp', alt: 'Generador de sílabas mostrando la palabra guichagueko con consonantes compuestas', caption: 'Consonantes compuestas: manejo de grupos como ch, gu y k con coloreado conjunto.' }
     ],
     video: { youtubeId: 'bOfTW9_3SR4' },
     visible: true,
@@ -622,7 +639,7 @@ window.PORTFOLIO_DATA.projects = [
     summary: 'Aplicación de escritorio para trabajar con PDF e imágenes; los archivos se procesan en tu equipo, sin conexión ni cuentas.',
     tools: ['Python', 'PySide6', 'PyMuPDF', 'pypdf', 'cryptography', 'QtAwesome'],
     badge: 'Aplicación local · sin conexión',
-    cardMeta: 'Python · PySide6 · Windows',
+    cardMeta: 'Aplicación de escritorio · Windows',
     showcase: {
       metrics: [
         { value: '8', label: 'herramientas' },
